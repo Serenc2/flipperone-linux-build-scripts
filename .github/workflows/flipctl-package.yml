@@ -1,0 +1,32 @@
+name: FlipCTL package checks
+on:
+  pull_request:
+    paths:
+      - build-flipctl.sh
+      - tests/flipctl-package.sh
+      - .github/workflows/flipctl-package.yml
+  push:
+    branches: [dev]
+    paths:
+      - build-flipctl.sh
+      - tests/flipctl-package.sh
+      - .github/workflows/flipctl-package.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: FlipCTL / ${{ matrix.input }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        input: [valid, invalid]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash tests/flipctl-package.sh "${{ matrix.input }}"
