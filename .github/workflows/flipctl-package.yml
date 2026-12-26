@@ -6,7 +6,7 @@ on:
       - tests/flipctl-package.sh
       - .github/workflows/flipctl-package.yml
   push:
-    branches: [dev]
+    branches: [dev, 'poseidon/flipctl-ci']
     paths:
       - build-flipctl.sh
       - tests/flipctl-package.sh
